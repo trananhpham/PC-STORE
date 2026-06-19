@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC STORE - Trải Nghiệm Công Nghệ Thượng Lưu</title>
+
+    <!-- Google Fonts: Outfit (Sans-serif) & Cormorant Garamond (Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        luxBg: 'var(--bg-primary)',
+                        luxCard: 'var(--bg-card)',
+                        luxCardHover: 'var(--bg-card-hover)',
+                        luxText: 'var(--text-main)',
+                        luxMuted: 'var(--text-muted)',
+                        luxGold: 'var(--accent-gold)',
+                        luxGoldHover: 'var(--accent-gold-hover)',
+                        luxBorder: 'var(--border-color)',
+                        luxBorderHover: 'var(--border-hover)',
+                        luxMuteBg: 'var(--bg-neutral-mute)',
+                        luxDeepBg: 'var(--bg-neutral-deep)',
+                        luxInputBg: 'var(--bg-search-input)',
+                        luxFormBg: 'var(--bg-sidebar-form)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --bg-card: #0c0c0c;
+            --bg-card-hover: #121212;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #8e8e8e;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3cf65;
+            --glass-bg: rgba(10, 10, 10, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.95);
+            
+            --bg-neutral-mute: rgba(255, 255, 255, 0.05);
+            --bg-neutral-deep: #030303;
+            --accent-success-bg: rgba(16, 185, 129, 0.1);
+            --accent-success-text: #10b981;
+            --bg-search-input: rgba(0, 0, 0, 0.4);
+            --bg-sidebar-form: rgba(12, 12, 12, 0.3);
+        }
+
+        .light-theme {
+            --bg-primary: #f6f6f3;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fafaf7;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(197, 160, 40, 0.25);
+            --text-main: #1a1715;
+            --text-muted: #6e6b64;
+            --accent-gold: #c5a028;
+            --accent-gold-hover: #a3821a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --shadow-color: rgba(26, 23, 21, 0.05);
+            
+            --bg-neutral-mute: rgba(0, 0, 0, 0.04);
+            --bg-neutral-deep: #f0f0eb;
+            --accent-success-bg: rgba(16, 185, 129, 0.08);
+            --accent-success-text: #059669;
+            --bg-search-input: #ffffff;
+            --bg-sidebar-form: rgba(255, 255, 255, 0.6);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .lux-bg {
+            background-color: var(--bg-primary);
+        }
+
+        .lux-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px var(--shadow-color);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lux-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px var(--shadow-color);
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .dark-glass {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animation Classes */
+        .char-span {
+            opacity: 0;
+            transform: translateY(20px);
+            display: inline-block;
+            transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .char-span.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1), transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-luxGold {
+            color: var(--accent-gold);
+        }
+        .bg-luxGold {
+            background-color: var(--accent-gold);
+        }
+        .border-luxGold {
+            border-color: var(--accent-gold);
+        }
+    </style>
+
+    <!-- Theme initialization script (prevents flicker) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.documentElement.classList.add('light-theme');
+            }
+        })();
+    </script>
+</head>
+<body class="lux-bg">
+    <!-- Navbar (Fixed/Glassmorphic) -->
+    <div class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-16 pt-6">
+        <nav class="liquid-glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <a href="/" class="text-2xl font-black tracking-tighter text-luxText flex items-center gap-2" style="font-family: 'Cormorant Garamond', serif;">
+                <i class="bi bi-cpu-fill text-luxGold text-3xl"></i> PC STORE
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-luxMuted">
+                <a href="#categories-section" class="hover:text-luxGold transition-colors">Danh Mục</a>
+                <a href="#store-section" class="hover:text-luxGold transition-colors">Bộ Sưu Tập</a>
+                <a href="#features-section" class="hover:text-luxGold transition-colors">Cốt Lõi</a>
+                <a href="#warranty-section" class="hover:text-luxGold transition-colors">Tra Cứu Bảo Hành</a>
+                <a href="#flow-section" class="hover:text-luxGold transition-colors">Quy Trình</a>
+                <a href="/admin" class="text-luxGold hover:text-luxGoldHover transition-colors font-extrabold">Quản Trị</a>
+            </div>
+
+            <!-- Điều khiển bổ sung -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2.5 bg-luxCard border border-luxBorder rounded-xl hover:border-luxGold/40 transition-all" title="Bật/Tắt chế độ sáng tối">
+                    <i id="theme-icon" class="bi bi-moon-stars text-base text-luxGold"></i>
+                </button>
+
+                <!-- Giỏ Hàng -->
+                <a href="/cart" class="relative hover:text-luxGold p-2.5 bg-luxCard border border-luxBorder rounded-xl transition-all">
+                    <i class="bi bi-cart3 text-lg text-luxText"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-luxGold text-black text-[9px] font-black rounded-full h-4 w-4 flex items-center justify-center border border-luxBg shadow">
+                        <%= (locals.session && locals.session.cart) ? locals.session.cart.reduce((sum, item) => sum + item.quantity, 0) : 0 %>
+                    </span>
+                </a>
+
+                <!-- CTA -->
+                <a href="#store-section" class="bg-luxGold text-black px-6 py-2.5 rounded-xl text-xs font-black hover:bg-luxText hover:text-luxBg transition-colors uppercase tracking-wider">
+                    Mua Ngay
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 1. HERO SECTION (Bento Cinematic Layout) - ALWAYS DARK -->
+    <div class="relative h-screen flex flex-col overflow-hidden bg-black text-white">
+        <!-- Video Background (Constant Opacity) -->
+        <video
+            id="hero-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><rect width='100%' height='100%' fill='%23050505'/></svg>"
+            class="absolute inset-0 w-full h-full object-cover z-0 opacity-90 transition-opacity duration-300 will-change-transform"
+            style="transform: translate3d(0,0,0); backface-visibility: hidden;">
+            <source src="/intro.webm" type="video/webm">
+            <source src="/intro.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ thẻ video.
+        </video>
+
+        <!-- Overlay Gradient (Tối bên trái để nổi bật text, trong suốt bên phải để thấy rõ video, chuyển tiếp mượt ở đáy) -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/10 to-transparent z-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-luxBg/80 via-transparent to-transparent z-0"></div>
+
+        <!-- Hero Content (Split Grid) -->
+        <div class="relative z-10 px-6 md:px-12 lg:px-16 flex-1 flex flex-col justify-end pb-16 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+                <!-- Left Details -->
+                <div class="lg:col-span-7">
+                    <h1 id="animated-heading" class="text-white text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-none tracking-tight" style="font-family: 'Cormorant Garamond', serif;">
+                        <!-- Animated by JS -->
+                    </h1>
+
+                    <p id="animated-subheading" class="text-sm md:text-base text-gray-400 mb-8 max-w-xl fade-in leading-relaxed">
+                        Trải nghiệm sự xa xỉ trong hiệu năng tính toán. PC STORE cung cấp các dòng máy cấu hình tối tân, quản trị minh bạch thông qua hệ thống lưu trữ Serial Number và hóa đơn bảo hành điện tử độc bản.
+                    </p>
+
+                    <div id="animated-buttons" class="flex flex-wrap gap-4 fade-in">
+                        <a href="#store-section" class="bg-luxGold text-black px-8 py-4 rounded-xl font-bold text-xs hover:scale-105 transition-transform uppercase tracking-widest">
+                            Bắt Đầu Mua Sắm
+                        </a>
+                        <a href="#warranty-section" class="dark-glass border border-white/10 text-white px-8 py-4 rounded-xl font-bold text-xs hover:bg-luxGold/20 transition-colors uppercase tracking-widest">
+                            Tra Cứu Bảo Hành
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Bento Showcase -->
+                <div class="hidden lg:col-span-5 lg:flex justify-end">
+                    <div id="animated-tag" class="dark-glass border border-white/10 p-8 rounded-3xl fade-in text-left max-w-md w-full shadow-2xl relative group">
+                        <div class="absolute -top-4 -right-4 w-12 h-12 bg-luxGold/20 rounded-full blur-xl group-hover:bg-luxGold/40 transition-all"></div>
+                        <div class="text-[10px] font-bold text-luxGold uppercase tracking-widest mb-3">Siêu phẩm tuần này</div>
+                        <h3 class="text-xl font-bold text-white mb-2" style="font-family: 'Cormorant Garamond', serif;">Asus ROG Zephyrus Ultra</h3>
+                        <p class="text-xs text-gray-400 mb-4">Ryzen 9 | RAM 32GB | 1TB SSD | RTX 3070</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-black text-luxGold">35,000,000 đ</span>
+                            <a href="/product/4" class="text-[10px] font-bold text-white underline hover:text-luxGold transition-colors uppercase tracking-widest">Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CATEGORIES SECTION (Bento Grid Apple-Style) -->
+    <section id="categories-section" class="py-28 px-6 md:px-12 lg:px-16 border-t border-luxBorder lux-bg">
+        <div class="mb-16 text-center">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Hardware Classes</span>
+            <h2 class="text-3xl md:text-5xl font-bold mt-2 mb-4 text-luxText" style="font-family: 'Cormorant Garamond', serif;">Danh Mục Sản Phẩm</h2>
+            <p class="text-luxMuted max-w-xl mx-auto text-sm">Các phân khúc phần cứng tuyển chọn phục vụ lập trình chuyên sâu, thiết kế đồ họa và gaming đỉnh cao.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <% 
+            const categoryData = {
+                'Laptop': { icon: 'bi-laptop text-blue-400', desc: 'Máy trạm di động và laptop gaming hiệu năng cao.', span: 'md:col-span-7' },
+                'PC Desktop': { icon: 'bi-pc-display text-purple-400', desc: 'Tháp máy cấu hình khủng, sẵn sàng nâng cấp.', span: 'md:col-span-5' },
+                'Monitor': { icon: 'bi-display text-emerald-400', desc: 'Màn hình IPS QHD/4K tần số quét cao siêu thực.', span: 'md:col-span-5' },
+                'Component': { icon: 'bi-cpu text-pink-400', desc: 'Ram, GPU, SSD chính hãng được tối ưu nhiệt độ.', span: 'md:col-span-7' }
+            };
+            categories.forEach(cat => {
+                const info = categoryData[cat.name] || { icon: 'bi-device-ssd text-gray-400', desc: 'Linh kiện chính hãng khác.', span: 'md:col-span-6' };
+            %>
+            <div onclick="filterByCategory(<%= cat.id %>)" class="<%= info.span %> lux-card rounded-3xl p-8 cursor-pointer flex flex-col justify-between group">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-luxMuteBg border border-luxBorder flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                        <i class="bi <%= info.icon %> text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-luxText" style="font-family: 'Cormorant Garamond', serif;"><%= cat.name %></h3>
+                    <p class="text-xs text-luxMuted leading-relaxed"><%= info.desc %></p>
+                </div>
+                <div class="mt-8 flex items-center gap-2 text-[10px] font-bold text-luxGold uppercase tracking-widest group-hover:translate-x-2 transition-transform">
+                    Khám phá bộ sưu tập <i class="bi bi-arrow-right"></i>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+    </section>
+
+    <!-- 3. STORE SECTION (Luxury Hardware Showroom) -->
+    <section id="store-section" class="py-28 px-6 md:px-12 lg:px-16 border-t border-luxBorder lux-bg">
+        <div class="mb-16">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Showroom Trực Tuyến</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-luxText mt-2 mb-4" style="font-family: 'Cormorant Garamond', serif;">Bộ Sưu Tập Phần Cứng</h2>
+            <p class="text-luxMuted text-sm">Hệ thống kho hàng cập nhật trực tiếp theo thời gian thực.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+            <!-- Advanced Filters Sidebar (Kính mờ luxury) -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-28">
+                    <form id="filter-form" action="/#store-section" method="GET" class="space-y-6 bg-luxCard/30 light-theme:bg-luxCard border border-luxBorder p-6 rounded-3xl backdrop-blur-md">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Tìm kiếm sản phẩm</label>
+                            <input type="text" name="search" class="w-full bg-luxInputBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" value="<%= query.search || '' %>" placeholder="Tên máy, CPU, GPU...">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Loại sản phẩm</label>
+                            <select id="category-filter" name="category" class="w-full bg-luxInputBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none">
+                                <option value="">Tất cả hệ thống</option>
+                                <% categories.forEach(cat => { %>
+                                    <option value="<%= cat.id %>" <%= query.category == cat.id ? 'selected' : '' %>><%= cat.name %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Thương hiệu</label>
+                            <select name="brand" class="w-full bg-luxInputBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none">
+                                <option value="">Tất cả thương hiệu</option>
+                                <% brands.forEach(b => { %>
+                                    <option value="<%= b.brand %>" <%= query.brand == b.brand ? 'selected' : '' %>><%= b.brand %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2">Khoảng giá (VNĐ)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="number" name="min_price" class="w-full bg-luxInputBg border border-luxBorder rounded-xl px-3 py-2.5 text-xs text-luxText" value="<%= query.min_price || '' %>" placeholder="Từ">
+                                <input type="number" name="max_price" class="w-full bg-luxInputBg border border-luxBorder rounded-xl px-3 py-2.5 text-xs text-luxText" value="<%= query.max_price || '' %>" placeholder="Đến">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-luxGold text-black font-black py-4 rounded-xl text-xs uppercase tracking-wider hover:bg-luxText hover:text-luxBg transition-colors shadow-lg">
+                            Áp Dụng Lọc
+                        </button>
+                        <a href="/" class="block text-center text-[10px] text-luxMuted hover:text-luxText transition-colors font-bold uppercase tracking-widest">Xoá toàn bộ bộ lọc</a>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="lg:col-span-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <% products.forEach(p => { %>
+                    <div class="lux-card rounded-3xl overflow-hidden flex flex-col group">
+                        <!-- Product representation image -->
+                        <div class="h-56 bg-luxMuteBg flex items-center justify-center relative overflow-hidden <%= p.image_url ? '' : 'p-8' %>">
+                            <% if (p.image_url) { %>
+                                <img src="<%= p.image_url %>" alt="<%= p.title %>" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <% } else { %>
+                                <% 
+                                const categoryIcons = {
+                                    'Laptop': 'bi-laptop text-blue-500/10 group-hover:text-blue-500/20',
+                                    'PC Desktop': 'bi-pc-display text-purple-500/10 group-hover:text-purple-500/20',
+                                    'Monitor': 'bi-display text-emerald-500/10 group-hover:text-emerald-500/20',
+                                    'Component': 'bi-cpu text-pink-500/10 group-hover:text-pink-500/20'
+                                };
+                                const defaultIcon = categoryIcons[p.category_name] || 'bi-device-ssd text-gray-500/10';
+                                %>
+                                <i class="bi <%= defaultIcon %> text-6xl text-luxMuted/30 transition-all duration-500 group-hover:scale-110"></i>
+                            <% } %>
+                            <div class="absolute top-4 right-4">
+                                <% if (p.stock > 0) { %>
+                                    <span class="bg-[var(--accent-success-bg)] text-[var(--accent-success-text)] text-[9px] font-bold px-2.5 py-1 rounded-full uppercase border border-[var(--accent-success-text)]/20">Còn hàng (<%= p.stock %>)</span>
+                                <% } else { %>
+                                    <span class="bg-red-500/10 text-red-500 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase border border-red-500/20">Hết hàng</span>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="text-[9px] font-black text-luxGold uppercase tracking-widest mb-1.5"><%= p.brand %></div>
+                            <h3 class="text-base font-bold text-luxText mb-2 leading-snug hover:text-luxGold transition-colors" style="font-family: 'Cormorant Garamond', serif;">
+                                <a href="/product/<%= p.id %>"><%= p.title %></a>
+                            </h3>
+                            <div class="text-[10px] text-luxMuted mb-4"><%= p.category_name %></div>
+
+                            <div class="mt-auto">
+                                <div class="text-lg font-black text-luxGold mb-4"><%= p.price.toLocaleString() %> <span class="text-xs font-normal text-luxMuted">VNĐ</span></div>
+
+                                <% if (p.cpu && p.cpu !== 'N/A') { %>
+                                <div class="grid grid-cols-2 gap-4 text-[9px] text-luxMuted mb-6 bg-luxMuteBg p-3 rounded-xl border border-luxBorder">
+                                    <div class="flex items-center gap-1.5 truncate"><i class="bi bi-cpu text-luxGold"></i> <%= p.cpu %></div>
+                                    <div class="flex items-center gap-1.5 truncate"><i class="bi bi-memory text-luxGold"></i> <%= p.ram %></div>
+                                </div>
+                                <% } %>
+
+                                <div class="flex gap-2">
+                                    <a href="/product/<%= p.id %>" class="flex-1 text-center bg-transparent hover:bg-neutral-900/10 text-luxText text-xs font-bold py-3 rounded-xl border border-luxBorder hover:border-luxGold/40 transition-colors">
+                                        Chi Tiết
+                                    </a>
+                                    <% if (p.stock > 0) { %>
+                                        <button onclick="addToCart(<%= p.id %>)" class="flex-1 bg-luxGold hover:bg-luxText hover:text-luxBg text-black text-xs font-bold py-3 rounded-xl transition-colors">
+                                            Thêm Giỏ
+                                        </button>
+                                    <% } else { %>
+                                        <button disabled class="flex-1 bg-luxCard text-luxMuted/40 text-xs font-bold py-3 rounded-xl cursor-not-allowed border border-luxBorder">
+                                            Hết Hàng
+                                        </button>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                    <% if (products.length === 0) { %>
+                        <div class="col-span-full py-20 text-center bg-luxCard rounded-3xl border border-luxBorder">
+                            <i class="bi bi-search text-4xl text-luxMuted mb-4 block"></i>
+                            <h3 class="text-lg text-luxMuted">Không tìm thấy sản phẩm nào khớp với điều kiện lọc.</h3>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURES SECTION (Asymmetric Bento Grid) -->
+    <section id="features-section" class="py-28 px-6 md:px-12 lg:px-16 border-t border-luxBorder lux-bg">
+        <div class="mb-16 text-center">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Engineering & Safety</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-luxText mt-2 mb-4" style="font-family: 'Cormorant Garamond', serif;">Tính Năng Cốt Lõi Hệ Thống</h2>
+            <p class="text-luxMuted max-w-xl mx-auto text-sm">Nền tảng của chúng tôi được xây dựng trên công nghệ cơ sở dữ liệu và xử lý kho chặt chẽ.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- Card 1 (Chống race condition) -->
+            <div class="md:col-span-7 liquid-glass border border-luxBorder rounded-3xl p-8 hover:border-luxGold/30 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-luxGold/10 border border-luxGold/20 flex items-center justify-center mb-6">
+                    <i class="bi bi-shield-lock text-xl text-luxGold"></i>
+                </div>
+                <h3 class="text-xl font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">An Toàn Chống Race Condition</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">
+                    Đảm bảo không bao giờ xảy ra tình trạng đặt trùng đơn hoặc bán vượt quá số lượng tồn kho khả dụng bằng cơ chế SQL Transaction chặt chẽ. Mọi đơn đặt hàng đều được đẩy qua một luồng xử lý Transaction SQLite chặt chẽ (`BEGIN TRANSACTION` và `COMMIT`). Nếu một Serial đã bán trong tích tắc trước đó, hệ thống tự động `ROLLBACK` và thông báo lỗi thân thiện để bảo vệ dữ liệu.
+                </p>
+            </div>
+
+            <!-- Card 2 (Quản lý số Serial) -->
+            <div class="md:col-span-5 liquid-glass border border-luxBorder rounded-3xl p-8 hover:border-luxGold/30 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-luxGold/10 border border-luxGold/20 flex items-center justify-center mb-6">
+                    <i class="bi bi-upc-scan text-xl text-luxGold"></i>
+                </div>
+                <h3 class="text-xl font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Định Danh Serial Số Độc Bản</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">
+                    Khác biệt hoàn toàn so với việc tăng giảm số lượng tồn kho (stock) chung chung. Tại PC STORE, từng chiếc máy tính trong kho được định danh bằng một mã vạch Serial Number độc nhất. Khi khách mua hàng, mã Serial Number này sẽ được gán vĩnh viễn vào lịch sử hóa đơn bảo hành của khách hàng đó.
+                </p>
+            </div>
+
+            <!-- Card 3 (Bộ lọc) -->
+            <div class="md:col-span-5 liquid-glass border border-luxBorder rounded-3xl p-8 hover:border-luxGold/30 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-luxGold/10 border border-luxGold/20 flex items-center justify-center mb-6">
+                    <i class="bi bi-sliders text-xl text-luxGold"></i>
+                </div>
+                <h3 class="text-xl font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Lọc Cấu Hình Đa Chiều</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">
+                    Công cụ lọc nâng cao tìm kiếm trực tiếp trong cơ sở dữ liệu SQLite theo các trường thông số kỹ thuật (CPU, RAM, Thương hiệu, Phân loại) giúp bạn tìm thấy thiết bị phù hợp nhanh nhất.
+                </p>
+            </div>
+
+            <!-- Card 4 (Chống lỗi tài chính) -->
+            <div class="md:col-span-7 liquid-glass border border-luxBorder rounded-3xl p-8 hover:border-luxGold/30 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-luxGold/10 border border-luxGold/20 flex items-center justify-center mb-6">
+                    <i class="bi bi-patch-check text-xl text-luxGold"></i>
+                </div>
+                <h3 class="text-xl font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Ràng Buộc & Tính Chịu Lỗi</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">
+                    Hệ thống tích hợp nghiệp vụ nghiêm ngặt: Chặn nhập trùng Serial Number, chặn xóa các dòng máy tính đã có lịch sử phát sinh hóa đơn bán hàng để bảo toàn lịch sử kế toán, đồng thời hiển thị trang báo lỗi thân thiện được thiết kế tinh tế nếu mất kết nối database.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WARRANTY SECTION (Electronic Warranty Certificate Lookup) -->
+    <section id="warranty-section" class="py-28 px-6 md:px-12 lg:px-16 border-t border-luxBorder bg-gradient-to-b from-transparent via-neutral-950/5 light-theme:via-neutral-200/5 to-transparent">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Electronic Warranty Certificate</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-luxText mt-2 mb-4" style="font-family: 'Cormorant Garamond', serif;">Tra Cứu Bảo Hành Điện Tử</h2>
+            <p class="text-luxMuted mb-8 max-w-xl mx-auto text-sm">Nhập số Serial Number độc bản ghi trên thiết bị của bạn để kiểm tra tính chính hãng, lịch sử mua hàng và thời gian bảo hành còn lại.</p>
+
+            <div class="lux-card rounded-3xl p-8 text-left relative">
+                <div class="flex flex-col sm:flex-row gap-4 mb-6">
+                    <div class="flex-1 relative">
+                        <i class="bi bi-qr-code-scan absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                        <input type="text" id="warranty-input" class="w-full bg-luxInputBg border border-luxBorder rounded-2xl pl-11 pr-4 py-4 text-xs text-luxText focus:border-luxGold outline-none transition-colors" placeholder="Nhập mã Serial (Ví dụ: XPS13-PRE-001, XPS13-STD-001)...">
+                    </div>
+                    <button onclick="checkWarranty()" class="bg-luxGold text-black font-black px-8 py-4 rounded-xl hover:bg-luxText hover:text-luxBg transition-colors text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-xl">
+                        <i class="bi bi-shield-check text-base"></i> Kiểm Tra
+                    </button>
+                </div>
+
+                <!-- Warranty Results Container -->
+                <div id="warranty-result" class="hidden">
+                    <!-- Dynamic details injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SHOPPING FLOW SECTION (Luxury Timeline Flow) -->
+    <section id="flow-section" class="py-28 px-6 md:px-12 lg:px-16 border-t border-luxBorder lux-bg">
+        <div class="mb-20 text-center">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Online Ordering</span>
+            <h2 class="text-3xl md:text-5xl font-bold text-luxText mt-2 mb-4" style="font-family: 'Cormorant Garamond', serif;">Quy Trình Mua Sắm Tiêu Chuẩn</h2>
+            <p class="text-luxMuted max-w-xl mx-auto text-sm">Quy trình tự động hóa đảm bảo tính chính xác và an toàn của mã thiết bị.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+            <div class="flex flex-col items-center text-center relative px-4">
+                <div class="w-16 h-16 rounded-full bg-luxCard border border-luxGold/30 flex items-center justify-center mb-6 relative z-10 shadow-lg">
+                    <span class="text-2xl font-black text-luxGold" style="font-family: 'Cormorant Garamond', serif;">01</span>
+                </div>
+                <h3 class="text-lg font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Chọn cấu hình</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">Chọn thiết bị, so sánh giữa các phiên bản RAM/Ổ cứng và xem giá tiền thay đổi tương ứng trên trang chi tiết sản phẩm.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center relative px-4">
+                <div class="w-16 h-16 rounded-full bg-luxCard border border-luxGold/30 flex items-center justify-center mb-6 relative z-10 shadow-lg">
+                    <span class="text-2xl font-black text-luxGold" style="font-family: 'Cormorant Garamond', serif;">02</span>
+                </div>
+                <h3 class="text-lg font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Xác thực kho</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">Hệ thống tự động rà soát cơ sở dữ liệu SQLite trong giỏ hàng để chắn nếu số lượng đặt mua vượt quá số Serial đang khả dụng.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center relative px-4">
+                <div class="w-16 h-16 rounded-full bg-luxCard border border-luxGold/30 flex items-center justify-center mb-6 relative z-10 shadow-lg">
+                    <span class="text-2xl font-black text-luxGold" style="font-family: 'Cormorant Garamond', serif;">03</span>
+                </div>
+                <h3 class="text-lg font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Giao dịch & gán Serial</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">Dữ liệu đơn đặt hàng lưu vào SQLite. Quá trình xử lý transaction tự động rút ngẫu nhiên các Serial trống gán vào hóa đơn.</p>
+            </div>
+
+            <div class="flex flex-col items-center text-center relative px-4">
+                <div class="w-16 h-16 rounded-full bg-luxCard border border-luxGold/30 flex items-center justify-center mb-6 relative z-10 shadow-lg">
+                    <span class="text-2xl font-black text-luxGold" style="font-family: 'Cormorant Garamond', serif;">04</span>
+                </div>
+                <h3 class="text-lg font-bold text-luxText mb-2" style="font-family: 'Cormorant Garamond', serif;">Nhận bảo hành</h3>
+                <p class="text-xs text-luxMuted leading-relaxed">Bàn giao máy kèm mã Serial đã lưu. Từ thời điểm này, mã Serial bắt đầu đếm ngược thời gian bảo hành kích hoạt online.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER SECTION (Editorial Footer Layout) -->
+    <footer id="footer-section" class="py-20 px-6 md:px-12 lg:px-16 border-t border-luxBorder text-luxMuted lux-bg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            <div class="md:col-span-4">
+                <div class="text-2xl font-black tracking-tighter text-luxText flex items-center gap-2 mb-4" style="font-family: 'Cormorant Garamond', serif;">
+                    <i class="bi bi-cpu-fill text-luxGold text-3xl"></i> PC STORE
+                </div>
+                <p class="text-xs text-luxMuted leading-relaxed mb-6">Trải nghiệm mua sắm thiết bị phần cứng cao cấp hàng đầu Việt Nam. Tích hợp quản lý kho số Serial độc quyền và hệ thống thanh toán minh bạch, an toàn tuyệt đối.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-luxGold transition-colors"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="hover:text-luxGold transition-colors"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="hover:text-luxGold transition-colors"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="hover:text-luxGold transition-colors"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+
+            <div class="md:col-span-2">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-luxText mb-4">Danh Mục</h4>
+                <ul class="space-y-3 text-xs">
+                    <li><a href="/?category=1#store-section" class="hover:text-luxGold transition-colors">Máy Tính Xách Tay</a></li>
+                    <li><a href="/?category=2#store-section" class="hover:text-luxGold transition-colors">Máy Tính Đồng Bộ</a></li>
+                    <li><a href="/?category=3#store-section" class="hover:text-luxGold transition-colors">Màn Hình Cao Cấp</a></li>
+                    <li><a href="/?category=4#store-section" class="hover:text-luxGold transition-colors">Linh Kiện Phần Cứng</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-luxText mb-4">Liên Kết Nhanh</h4>
+                <ul class="space-y-3 text-xs">
+                    <li><a href="#categories-section" class="hover:text-luxGold transition-colors">Nhóm Sản Phẩm</a></li>
+                    <li><a href="#store-section" class="hover:text-luxGold transition-colors">Cửa Hàng</a></li>
+                    <li><a href="#features-section" class="hover:text-luxGold transition-colors">Cốt Lõi Hệ Thống</a></li>
+                    <li><a href="#warranty-section" class="hover:text-luxGold transition-colors">Cổng Bảo Hành</a></li>
+                    <li><a href="/admin" class="hover:text-luxGold transition-colors">Quản Trị Hệ Thống</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-4">
+                <h4 class="text-xs font-bold uppercase tracking-widest text-luxText mb-4">Đăng Ký Bản Tin</h4>
+                <p class="text-xs text-luxMuted mb-4">Nhận thông báo cập nhật về các lô hàng máy tính cao cấp mới nhập kho.</p>
+                <form action="#" class="flex gap-2">
+                    <input type="email" placeholder="Email của bạn..." class="bg-luxBg border border-luxBorder rounded-lg px-4 py-2.5 text-xs text-luxText focus:border-luxGold outline-none flex-1">
+                    <button type="button" class="bg-luxGold text-black px-4 py-2.5 rounded-lg text-xs font-black hover:bg-white transition-colors">Đăng Ký</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="border-t border-luxBorder pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-luxMuted gap-4">
+            <div>&copy; 2026 PC STORE. Bảo lưu mọi quyền. Công nghệ an toàn dữ liệu SQLite.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-luxGold">Chính Sách Bảo Mật</a>
+                <a href="#" class="hover:text-luxGold">Điều Khoản Sử Dụng</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animated Heading (Việt hóa)
+            const headingText = "Đỉnh Cao Hiệu Năng.\nKiệt Tác Thiết Kế.";
+            const headingContainer = document.getElementById('animated-heading');
+            const lines = headingText.split('\n');
+            const charDelay = 30;
+            const initialDelay = 150;
+
+            lines.forEach((line, lineIndex) => {
+                const lineDiv = document.createElement('div');
+                for (let charIndex = 0; charIndex < line.length; charIndex++) {
+                    const char = line[charIndex];
+                    const span = document.createElement('span');
+                    span.innerHTML = char === ' ' ? '&nbsp;' : char;
+                    span.className = 'char-span';
+                    const delay = initialDelay + (lineIndex * 16 * charDelay) + (charIndex * charDelay);
+                    setTimeout(() => span.classList.add('animate-in'), delay);
+                    lineDiv.appendChild(span);
+                }
+                headingContainer.appendChild(lineDiv);
+            });
+
+            // Fade-in Elements
+            setTimeout(() => document.getElementById('animated-subheading').classList.add('animate-in'), 800);
+            setTimeout(() => document.getElementById('animated-buttons').classList.add('animate-in'), 1200);
+            setTimeout(() => document.getElementById('animated-tag').classList.add('animate-in'), 1400);
+
+            // Tối ưu hóa hiệu năng video chuẩn BigTech (Intersection Observer)
+            const heroVideo = document.getElementById('hero-video');
+            if ('IntersectionObserver' in window && heroVideo) {
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            heroVideo.play().catch(err => console.log("Video play interrupted"));
+                        } else {
+                            heroVideo.pause();
+                        }
+                    });
+                }, { threshold: 0.1 });
+                videoObserver.observe(heroVideo);
+            }
+        });
+
+        // Theme Toggle Engine
+        function toggleTheme() {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight);
+        }
+
+        function updateThemeIcon(isLight) {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                if (isLight) {
+                    icon.className = 'bi bi-sun text-base text-yellow-600';
+                } else {
+                    icon.className = 'bi bi-moon-stars text-base text-luxGold';
+                }
+            }
+        }
+
+        // Initialize Theme icon on load
+        updateThemeIcon(document.documentElement.classList.contains('light-theme'));
+
+        function filterByCategory(catId) {
+            const filterSelect = document.getElementById('category-filter');
+            if (filterSelect) {
+                filterSelect.value = catId;
+                document.getElementById('filter-form').submit();
+            } else {
+                window.location.href = `/?category=${catId}#store-section`;
+            }
+        }
+
+        async function addToCart(productId) {
+            try {
+                const response = await fetch('/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    // Cập nhật số badge trong navbar
+                    const badge = document.getElementById('cart-badge');
+                    if (badge) {
+                        badge.textContent = result.cartCount;
+                    }
+                    alert('Đã thêm thành công linh kiện vào bộ sưu tập!');
+                } else {
+                    alert('Lỗi: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Lỗi hệ thống khi thêm vào giỏ hàng.');
+            }
+        }
+
+        async function checkWarranty() {
+            const serialInput = document.getElementById('warranty-input');
+            const resultDiv = document.getElementById('warranty-result');
+            const serial = serialInput.value.trim();
+
+            if (!serial) {
+                alert('Vui lòng nhập mã Serial Number!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/warranty/check?serial=${encodeURIComponent(serial)}`);
+                const data = await response.json();
+
+                resultDiv.classList.remove('hidden');
+                resultDiv.innerHTML = '';
+
+                if (!data.success) {
+                    resultDiv.innerHTML = `
+                        <div class="mt-6 bg-red-500/10 border border-red-500/20 text-red-400 p-6 rounded-2xl flex items-start gap-4 transition-all duration-300">
+                            <i class="bi bi-exclamation-triangle-fill text-2xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-luxText mb-1">Tra Cứu Thất Bại</h4>
+                                <p class="text-xs text-luxMuted">${data.message}</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Serial Found
+                if (data.status === 'Available') {
+                    resultDiv.innerHTML = `
+                        <div class="mt-6 bg-blue-500/10 border border-blue-500/20 text-blue-400 p-6 rounded-2xl transition-all duration-300">
+                            <div class="flex items-start gap-4 mb-4">
+                                <i class="bi bi-info-circle-fill text-2xl mt-0.5"></i>
+                                <div>
+                                    <h4 class="font-bold text-luxText mb-1">Thiết Bị Chưa Bán (Chưa Kích Hoạt)</h4>
+                                    <p class="text-xs text-luxMuted">${data.message}</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-gray-300 bg-black/40 p-4 rounded-xl border border-luxBorder">
+                                <div><strong>Sản phẩm:</strong> ${data.title}</div>
+                                <div><strong>Thương hiệu:</strong> ${data.brand}</div>
+                                <div><strong>CPU:</strong> ${data.cpu || 'N/A'}</div>
+                                <div><strong>RAM:</strong> ${data.ram || 'N/A'}</div>
+                                <div><strong>Màn hình / Ổ cứng:</strong> ${data.storage || 'N/A'}</div>
+                                <div><strong>Đồ họa:</strong> ${data.gpu || 'N/A'}</div>
+                                <div><strong>Thời hạn bảo hành:</strong> ${data.warranty_months} tháng</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Sold (Active or Expired) - Styled as Electronic Warranty Certificate
+                    const isActive = data.is_active;
+                    const statusText = isActive ? 'Chứng Nhận Bảo Hành Còn Hạn' : 'Chứng Nhận Bảo Hành Hết Hạn';
+                    const statusIcon = isActive ? 'bi-patch-check-fill text-emerald-500' : 'bi-exclamation-octagon-fill text-amber-600';
+                    const statusBg = isActive ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-500' : 'border-amber-500/30 bg-amber-500/5 text-amber-500';
+                    const badgeColor = isActive ? 'bg-emerald-500 text-black' : 'bg-amber-600 text-white';
+
+                    resultDiv.innerHTML = `
+                        <div class="mt-6 border-2 border-luxGold/40 bg-luxCard p-8 rounded-3xl relative overflow-hidden shadow-2xl transition-all duration-500">
+                            <!-- Background Watermark -->
+                            <div class="absolute -right-16 -bottom-16 opacity-5 pointer-events-none text-luxMuted">
+                                <i class="bi bi-cpu text-[300px]"></i>
+                            </div>
+
+                            <!-- Certificate Header -->
+                            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-luxBorder pb-6 mb-6 gap-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-luxGold flex items-center gap-2" style="font-family: 'Cormorant Garamond', serif;">
+                                        CHỨNG NHẬN BẢO HÀNH ĐIỆN TỬ
+                                    </h3>
+                                    <span class="text-[9px] font-mono text-luxMuted">SERIAL NO: ${data.serial_number}</span>
+                                </div>
+                                <span class="px-3.5 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest ${badgeColor}">
+                                    ${isActive ? 'Còn Hạn' : 'Hết Hạn'}
+                                </span>
+                            </div>
+
+                            <!-- Status Message -->
+                            <div class="flex items-center gap-3 mb-6 p-4 rounded-xl border ${statusBg}">
+                                <i class="bi ${statusIcon} text-xl"></i>
+                                <span class="text-xs font-semibold text-luxText">${data.message}</span>
+                            </div>
+
+                            <!-- Tech Specs Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs mb-6">
+                                <div>
+                                    <span class="text-[9px] text-luxMuted uppercase tracking-wider block mb-1">Thiết bị sở hữu</span>
+                                    <strong class="text-luxText text-sm block mb-2">${data.title}</strong>
+                                    <div class="space-y-1 text-luxMuted text-[11px]">
+                                        <div>CPU: ${data.cpu || 'N/A'} | RAM: ${data.ram || 'N/A'}</div>
+                                        <div>Lưu trữ: ${data.storage || 'N/A'} | GPU: ${data.gpu || 'N/A'}</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="text-[9px] text-luxMuted uppercase tracking-wider block mb-1">Thông tin sở hữu</span>
+                                    <strong class="text-luxText text-sm block mb-2">KH: ${data.customer_name}</strong>
+                                    <div class="space-y-1 text-luxMuted text-[11px]">
+                                        <div>Ngày mua hàng: ${new Date(data.order_date).toLocaleDateString('vi-VN')}</div>
+                                        <div>Ngày hết hạn: ${new Date(data.expiry_date).toLocaleDateString('vi-VN')}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            ${isActive ? `
+                            <div class="border-t border-luxBorder pt-6">
+                                <span class="text-[9px] text-luxMuted uppercase tracking-wider block mb-2">Độ tin cậy thời gian</span>
+                                <div class="w-full bg-luxBg rounded-full h-1.5 overflow-hidden">
+                                    <div class="bg-luxGold h-1.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <span class="text-[9px] text-luxGold block mt-2 text-right">Chứng nhận bảo hành chính hãng từ PC STORE</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Lỗi hệ thống khi gửi yêu cầu tra cứu bảo hành.');
+            }
+        }
+    </script>
+</body>
+</html>

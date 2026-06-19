@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.title %> - PC Store</title>
+
+    <!-- Google Fonts: Outfit (Sans-serif) & Cormorant Garamond (Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        luxBg: 'var(--bg-primary)',
+                        luxCard: 'var(--bg-card)',
+                        luxCardHover: 'var(--bg-card-hover)',
+                        luxText: 'var(--text-main)',
+                        luxMuted: 'var(--text-muted)',
+                        luxGold: 'var(--accent-gold)',
+                        luxGoldHover: 'var(--accent-gold-hover)',
+                        luxBorder: 'var(--border-color)',
+                        luxBorderHover: 'var(--border-hover)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --bg-card: #0c0c0c;
+            --bg-card-hover: #121212;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #8e8e8e;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3cf65;
+            --glass-bg: rgba(10, 10, 10, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .light-theme {
+            --bg-primary: #f6f6f3;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fafaf7;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(197, 160, 40, 0.25);
+            --text-main: #1a1715;
+            --text-muted: #6e6b64;
+            --accent-gold: #c5a028;
+            --accent-gold-hover: #a3821a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --shadow-color: rgba(26, 23, 21, 0.05);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .lux-bg {
+            background-color: var(--bg-primary);
+        }
+
+        .lux-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px var(--shadow-color);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-luxGold {
+            color: var(--accent-gold);
+        }
+        .bg-luxGold {
+            background-color: var(--accent-gold);
+        }
+    </style>
+
+    <!-- Theme initialization script (prevents flicker) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.documentElement.classList.add('light-theme');
+            }
+        })();
+    </script>
+</head>
+<body class="lux-bg pt-28 pb-12">
+    <!-- Navbar (Fixed/Glassmorphic) -->
+    <div class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-16 pt-6">
+        <nav class="liquid-glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <a href="/" class="text-2xl font-black tracking-tighter text-luxText flex items-center gap-2" style="font-family: 'Cormorant Garamond', serif;">
+                <i class="bi bi-cpu-fill text-luxGold text-3xl"></i> PC STORE
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-luxMuted">
+                <a href="/#categories-section" class="hover:text-luxGold transition-colors">Danh Mục</a>
+                <a href="/#store-section" class="hover:text-luxGold transition-colors">Bộ Sưu Tập</a>
+                <a href="/#features-section" class="hover:text-luxGold transition-colors">Cốt Lõi</a>
+                <a href="/#warranty-section" class="hover:text-luxGold transition-colors">Tra Cứu Bảo Hành</a>
+                <a href="/#flow-section" class="hover:text-luxGold transition-colors">Quy Trình</a>
+                <a href="/admin" class="text-luxGold hover:text-luxGold-hover transition-colors font-extrabold">Quản Trị</a>
+            </div>
+
+            <!-- Điều khiển bổ sung -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2.5 bg-luxCard border border-luxBorder rounded-xl hover:border-luxGold/40 transition-all">
+                    <i id="theme-icon" class="bi bi-moon-stars text-base text-luxGold"></i>
+                </button>
+
+                <a href="/cart" class="relative hover:text-luxGold p-2.5 bg-luxCard border border-luxBorder rounded-xl transition-all">
+                    <i class="bi bi-cart3 text-lg text-luxText"></i>
+                </a>
+
+                <a href="/" class="bg-white text-black px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-luxGold hover:text-black transition-colors uppercase tracking-wider">
+                    Quay Lại Cửa Hàng
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Product Detail Container -->
+    <div class="max-w-6xl mx-auto px-6 mt-8">
+        <!-- Breadcrumbs -->
+        <nav class="text-xs text-luxMuted mb-6 flex gap-2 items-center">
+            <a href="/" class="hover:text-luxText transition-colors">Cửa Hàng</a>
+            <i class="bi bi-chevron-right"></i>
+            <span><%= product.category_name %></span>
+            <i class="bi bi-chevron-right"></i>
+            <span class="text-luxText font-medium truncate"><%= product.title %></span>
+        </nav>
+
+        <div class="lux-card rounded-3xl overflow-hidden p-6 md:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left: Hardware Showcase Image/Icon -->
+                <div class="lg:col-span-5 bg-neutral-950/20 light-theme:bg-neutral-100/50 border border-luxBorder rounded-2xl flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden <%= product.image_url ? 'p-0' : 'p-12' %>">
+                    <% if (product.image_url) { %>
+                        <img src="<%= product.image_url %>" alt="<%= product.title %>" class="absolute inset-0 w-full h-full object-cover">
+                    <% } else { %>
+                        <% 
+                        const itemIcons = {
+                            'Laptop': 'bi-laptop text-blue-500/10',
+                            'PC Desktop': 'bi-pc-display text-purple-500/10',
+                            'Monitor': 'bi-display text-emerald-500/10',
+                            'Component': 'bi-cpu text-pink-500/10'
+                        };
+                        const iconClass = itemIcons[product.category_name] || 'bi-device-ssd text-gray-500/10';
+                        %>
+                        <i class="bi <%= iconClass %> text-[150px] mb-6 text-luxMuted/30"></i>
+                        <span class="text-[10px] font-black text-luxMuted uppercase tracking-widest">Genuine System Hardware</span>
+                    <% } %>
+                </div>
+
+                <!-- Right: Product Specifications & Actions -->
+                <div class="lg:col-span-7 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[9px] font-black text-luxGold uppercase tracking-widest mb-2"><%= product.brand %></div>
+                        <h1 class="text-2xl md:text-4xl font-bold text-luxText mb-2 leading-tight" style="font-family: 'Cormorant Garamond', serif;"><%= product.title %></h1>
+                        <p class="text-xs text-luxMuted mb-6">Phân loại: <%= product.category_name %> | Thời hạn bảo hành gốc: <%= product.warranty_months %> tháng</p>
+
+                        <!-- Price Tag -->
+                        <div class="text-3xl font-black text-luxGold mb-8">
+                            <%= product.price.toLocaleString() %> <span class="text-lg font-normal text-luxMuted">VNĐ</span>
+                        </div>
+
+                        <!-- Technical Specs Table -->
+                        <% if (product.cpu && product.cpu !== 'N/A') { %>
+                        <div class="mb-8 bg-luxBg/40 light-theme:bg-neutral-100/50 border border-luxBorder rounded-2xl p-6">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-luxMuted mb-4">Thông Số Kỹ Thuật Chi Tiết</h4>
+                            <div class="grid grid-cols-2 gap-y-4 gap-x-6 text-xs">
+                                <div class="flex items-center gap-2">
+                                    <i class="bi bi-cpu text-luxGold"></i>
+                                    <div>
+                                        <div class="text-luxMuted text-[9px] uppercase tracking-wider">Vi Xử Lý (CPU)</div>
+                                        <div class="text-luxText font-semibold"><%= product.cpu %></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="bi bi-memory text-luxGold"></i>
+                                    <div>
+                                        <div class="text-luxMuted text-[9px] uppercase tracking-wider">Bộ Nhớ (RAM)</div>
+                                        <div class="text-luxText font-semibold"><%= product.ram %></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="bi bi-device-ssd text-luxGold"></i>
+                                    <div>
+                                        <div class="text-luxMuted text-[9px] uppercase tracking-wider">Lưu Trữ (SSD)</div>
+                                        <div class="text-luxText font-semibold"><%= product.storage %></div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="bi bi-gpu-card text-luxGold"></i>
+                                    <div>
+                                        <div class="text-luxMuted text-[9px] uppercase tracking-wider">Card Đồ Họa</div>
+                                        <div class="text-luxText font-semibold"><%= product.gpu %></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% } %>
+
+                        <!-- Configuration variants section (Dynamic Version Selector) -->
+                        <div class="mb-8">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-luxMuted mb-3">Tùy Chọn Cấu Hình & Giá Tương Ứng</h4>
+                            <div class="flex flex-col gap-3">
+                                <!-- Active Version Pill -->
+                                <div class="border border-luxGold/50 bg-luxGold/5 p-4 rounded-xl flex justify-between items-center text-xs">
+                                    <div>
+                                        <span class="font-bold text-luxText"><%= product.title %> (Hiện tại)</span>
+                                        <div class="text-luxMuted text-[10px] mt-0.5"><%= product.cpu %> / <%= product.ram %> / <%= product.storage %></div>
+                                    </div>
+                                    <div class="font-bold text-luxGold"><%= product.price.toLocaleString() %> VNĐ</div>
+                                </div>
+
+                                <!-- Other Variant Versions -->
+                                <% if (variants && variants.length > 0) { %>
+                                    <% variants.forEach(v => { %>
+                                        <a href="/product/<%= v.id %>" class="border border-luxBorder hover:border-luxGold/30 bg-luxBg/40 light-theme:bg-neutral-100/30 hover:bg-luxCardHover p-4 rounded-xl flex justify-between items-center text-xs transition-all duration-200">
+                                            <div>
+                                                <span class="font-semibold text-luxText"><%= v.title %></span>
+                                                <div class="text-luxMuted text-[10px] mt-0.5"><%= v.cpu %> / <%= v.ram %> / <%= v.storage %></div>
+                                            </div>
+                                            <div class="font-bold text-luxText hover:text-luxGold"><%= v.price.toLocaleString() %> VNĐ</div>
+                                        </a>
+                                    <% }) %>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-8">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-luxMuted mb-2">Mô Tả Sản Phẩm</h4>
+                            <p class="text-xs text-luxMuted leading-relaxed"><%= product.description %></p>
+                        </div>
+                    </div>
+
+                    <!-- Cart and Action Buttons -->
+                    <div class="border-t border-luxBorder pt-6 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <% if (product.stock > 0) { %>
+                                <span class="bg-emerald-500/10 text-emerald-500 light-theme:text-emerald-600 text-[10px] font-bold px-3 py-1.5 rounded-full border border-emerald-500/20 uppercase tracking-wider">
+                                    Còn hàng: <%= product.stock %> máy sẵn có
+                                </span>
+                            <% } else { %>
+                                <span class="bg-red-500/10 text-red-500 text-[10px] font-bold px-3 py-1.5 rounded-full border border-red-500/20 uppercase tracking-wider">
+                                    Hết hàng thực tế
+                                </span>
+                            <% } %>
+                        </div>
+
+                        <div class="w-full sm:w-auto flex-1 flex gap-2">
+                            <% if (product.stock > 0) { %>
+                                <button onclick="addToCart(<%= product.id %>)" class="w-full sm:flex-1 bg-luxGold hover:bg-luxText hover:text-luxBg text-black font-black py-4 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 shadow-xl">
+                                    <i class="bi bi-cart-plus text-base"></i> Thêm Vào Giỏ Hàng
+                                </button>
+                            <% } else { %>
+                                <button disabled class="w-full sm:flex-1 bg-luxCard text-luxMuted/40 font-bold py-4 rounded-xl text-xs uppercase tracking-wider cursor-not-allowed">
+                                    Sản Phẩm Tạm Hết Hàng
+                                </button>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Theme Engine
+        function toggleTheme() {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight);
+        }
+
+        function updateThemeIcon(isLight) {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                if (isLight) {
+                    icon.className = 'bi bi-sun text-base text-yellow-600';
+                } else {
+                    icon.className = 'bi bi-moon-stars text-base text-luxGold';
+                }
+            }
+        }
+        updateThemeIcon(document.documentElement.classList.contains('light-theme'));
+
+        async function addToCart(productId) {
+            try {
+                const response = await fetch('/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('Đã thêm sản phẩm vào giỏ hàng!');
+                    window.location.href = '/cart';
+                } else {
+                    alert('Lỗi: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Lỗi hệ thống khi thêm sản phẩm vào giỏ hàng.');
+            }
+        }
+    </script>
+</body>
+</html>

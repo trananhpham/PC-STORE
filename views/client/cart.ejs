@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - PC Store</title>
+
+    <!-- Google Fonts: Outfit (Sans-serif) & Cormorant Garamond (Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        luxBg: 'var(--bg-primary)',
+                        luxCard: 'var(--bg-card)',
+                        luxCardHover: 'var(--bg-card-hover)',
+                        luxText: 'var(--text-main)',
+                        luxMuted: 'var(--text-muted)',
+                        luxGold: 'var(--accent-gold)',
+                        luxGoldHover: 'var(--accent-gold-hover)',
+                        luxBorder: 'var(--border-color)',
+                        luxBorderHover: 'var(--border-hover)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --bg-card: #0c0c0c;
+            --bg-card-hover: #121212;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #8e8e8e;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3cf65;
+            --glass-bg: rgba(10, 10, 10, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.95);
+        }
+
+        .light-theme {
+            --bg-primary: #f6f6f3;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fafaf7;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(197, 160, 40, 0.25);
+            --text-main: #1a1715;
+            --text-muted: #6e6b64;
+            --accent-gold: #c5a028;
+            --accent-gold-hover: #a3821a;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.06);
+            --shadow-color: rgba(26, 23, 21, 0.05);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .lux-bg {
+            background-color: var(--bg-primary);
+        }
+
+        .lux-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px var(--shadow-color);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-luxGold {
+            color: var(--accent-gold);
+        }
+        .bg-luxGold {
+            background-color: var(--accent-gold);
+        }
+    </style>
+
+    <!-- Theme initialization script (prevents flicker) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.documentElement.classList.add('light-theme');
+            }
+        })();
+    </script>
+</head>
+<body class="lux-bg pt-28 pb-12">
+    <!-- Navbar (Fixed/Glassmorphic) -->
+    <div class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-16 pt-6">
+        <nav class="liquid-glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <a href="/" class="text-2xl font-black tracking-tighter text-luxText flex items-center gap-2" style="font-family: 'Cormorant Garamond', serif;">
+                <i class="bi bi-cpu-fill text-luxGold text-3xl"></i> PC STORE
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-luxMuted">
+                <a href="/#categories-section" class="hover:text-luxGold transition-colors">Danh Mục</a>
+                <a href="/#store-section" class="hover:text-luxGold transition-colors">Bộ Sưu Tập</a>
+                <a href="/#features-section" class="hover:text-luxGold transition-colors">Cốt Lõi</a>
+                <a href="/#warranty-section" class="hover:text-luxGold transition-colors">Tra Cứu Bảo Hành</a>
+                <a href="/#flow-section" class="hover:text-luxGold transition-colors">Quy Trình</a>
+                <a href="/admin" class="text-luxGold hover:text-luxGold-hover transition-colors font-extrabold">Quản Trị</a>
+            </div>
+
+            <!-- Điều khiển bổ sung -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2.5 bg-luxCard border border-luxBorder rounded-xl hover:border-luxGold/40 transition-all">
+                    <i id="theme-icon" class="bi bi-moon-stars text-base text-luxGold"></i>
+                </button>
+
+                <a href="/" class="bg-white text-black px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-luxGold hover:text-black transition-colors uppercase tracking-wider">
+                    Quay Lại Cửa Hàng
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Cart Page Content -->
+    <div class="max-w-6xl mx-auto px-6 mt-8">
+        <h2 class="text-2xl md:text-4xl font-bold mb-8 text-luxText flex items-center gap-3" style="font-family: 'Cormorant Garamond', serif;">
+            <i class="bi bi-cart3 text-luxGold"></i> Giỏ Hàng Của Bạn
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Cart Items List -->
+            <div class="lg:col-span-8">
+                <div class="lux-card rounded-3xl p-6 md:p-8">
+                    <% if (cart.length > 0) { %>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs md:text-sm">
+                                <thead>
+                                    <tr class="border-b border-luxBorder text-luxMuted uppercase tracking-wider text-[10px] font-bold">
+                                        <th class="pb-4">Sản Phẩm Phần Cứng</th>
+                                        <th class="pb-4">Đơn Giá</th>
+                                        <th class="pb-4 text-center">Số Lượng</th>
+                                        <th class="pb-4 text-right">Thành Tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% cart.forEach(item => { %>
+                                        <tr class="border-b border-luxBorder">
+                                            <td class="py-5 pr-4">
+                                                <div class="font-bold text-luxText text-sm"><%= item.title %></div>
+                                                <span class="text-[9px] font-bold text-luxGold uppercase tracking-widest mt-0.5 inline-block">Định danh số Serial độc bản</span>
+                                            </td>
+                                            <td class="py-5 text-luxMuted"><%= item.price.toLocaleString() %> đ</td>
+                                            <td class="py-5 text-center font-semibold text-luxText"><%= item.quantity %></td>
+                                            <td class="py-5 text-right font-bold text-luxGold"><%= (item.price * item.quantity).toLocaleString() %> đ</td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <div class="text-center py-16 flex flex-col items-center">
+                            <i class="bi bi-cart-x text-5xl text-luxMuted mb-4"></i>
+                            <h4 class="text-lg text-luxMuted font-bold mb-2">Giỏ hàng đang trống</h4>
+                            <p class="text-xs text-luxMuted mb-6">Hãy tham khảo các sản phẩm cao cấp của chúng tôi để thêm linh kiện.</p>
+                            <a href="/" class="bg-luxGold text-black text-xs font-bold px-8 py-3.5 rounded-xl hover:bg-luxText hover:text-luxBg transition-colors uppercase tracking-wider">
+                                Tiếp Tục Mua Sắm
+                            </a>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Right: Checkout Summary Form -->
+            <% if (cart.length > 0) { %>
+            <div class="lg:col-span-4">
+                <div class="lux-card rounded-3xl p-6 md:p-8 sticky top-28">
+                    <h3 class="text-lg font-bold text-luxText mb-6 flex items-center gap-2 pb-4 border-b border-luxBorder" style="font-family: 'Cormorant Garamond', serif;">
+                        <i class="bi bi-credit-card text-luxGold"></i> Thông Tin Thanh Toán
+                    </h3>
+
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-xs text-luxMuted">Tổng cộng giá trị:</span>
+                        <span class="text-2xl font-black text-luxGold"><%= total.toLocaleString() %> <span class="text-xs font-normal text-luxMuted">VNĐ</span></span>
+                    </div>
+
+                    <hr class="border-luxBorder mb-6">
+
+                    <!-- Checkout Form -->
+                    <form action="/checkout" method="POST" class="space-y-4">
+                        <div>
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-luxMuted mb-2">Họ & Tên Khách Hàng *</label>
+                            <input type="text" name="customer_name" class="w-full bg-luxBg/40 light-theme:bg-luxBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" required placeholder="Nguyễn Văn A">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-luxMuted mb-2">Số Điện Thoại Liên Hệ *</label>
+                            <input type="tel" name="phone" class="w-full bg-luxBg/40 light-theme:bg-luxBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" pattern="[0-9]{10,11}" title="Vui lòng nhập số điện thoại hợp lệ (10-11 số)" required placeholder="0987654321">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-luxMuted mb-2">Địa Chỉ Email Nhận Hóa Đơn *</label>
+                            <input type="email" name="email" class="w-full bg-luxBg/40 light-theme:bg-luxBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" required placeholder="vana@gmail.com">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold uppercase tracking-widest text-luxMuted mb-2">Địa Chỉ Nhận Thiết Bị *</label>
+                            <textarea name="shipping_address" class="w-full bg-luxBg/40 light-theme:bg-luxBg border border-luxBorder rounded-xl px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" rows="2" required placeholder="123 Nguyễn Trãi, Quận 1, TPHCM"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl text-xs uppercase tracking-widest transition-colors shadow-lg mt-6">
+                            Xác Nhận Đặt Hàng
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Theme Engine
+        function toggleTheme() {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight);
+        }
+
+        function updateThemeIcon(isLight) {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                if (isLight) {
+                    icon.className = 'bi bi-sun text-base text-yellow-600';
+                } else {
+                    icon.className = 'bi bi-moon-stars text-base text-luxGold';
+                }
+            }
+        }
+        updateThemeIcon(document.documentElement.classList.contains('light-theme'));
+    </script>
+</body>
+</html>

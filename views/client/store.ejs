@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Máy Tính PC Store</title>
+
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #050505;
+            --bg-card: #0a0a0a;
+            --bg-card-hover: #121212;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-main: #ffffff;
+            --text-muted: #8c8c8c;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f3cf65;
+            --glass-bg: rgba(10, 10, 10, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .light-theme {
+            --bg-primary: #f9f9f6;
+            --bg-card: #ffffff;
+            --bg-card-hover: #fcfcf9;
+            --border-color: rgba(0, 0, 0, 0.06);
+            --border-hover: rgba(212, 175, 55, 0.3);
+            --text-main: #1c1917;
+            --text-muted: #6b6a65;
+            --accent-gold: #c5a028;
+            --accent-gold-hover: #a3821a;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow-color: rgba(28, 25, 23, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        .lux-bg {
+            background-color: var(--bg-primary);
+        }
+
+        .lux-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lux-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .text-luxGold {
+            color: var(--accent-gold);
+        }
+        .bg-luxGold {
+            background-color: var(--accent-gold);
+        }
+    </style>
+
+    <!-- Theme initialization script (prevents flicker) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.documentElement.classList.add('light-theme');
+            }
+        })();
+    </script>
+</head>
+<body class="lux-bg pt-28 pb-12">
+    <!-- Navbar (Fixed/Glassmorphic) -->
+    <div class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-16 pt-6">
+        <nav class="liquid-glass rounded-2xl px-6 py-4 flex items-center justify-between shadow-2xl">
+            <a href="/" class="text-2xl font-black tracking-tighter flex items-center gap-2" style="font-family: 'Playfair Display', serif;">
+                <i class="bi bi-cpu-fill text-luxGold text-3xl"></i> PC STORE
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex gap-8 text-[11px] font-bold uppercase tracking-widest text-luxMuted">
+                <a href="/#categories-section" class="hover:text-luxGold transition-colors">Danh Mục</a>
+                <a href="/#store-section" class="hover:text-luxGold transition-colors">Bộ Sưu Tập</a>
+                <a href="/#features-section" class="hover:text-luxGold transition-colors">Cốt Lõi</a>
+                <a href="/#warranty-section" class="hover:text-luxGold transition-colors">Tra Cứu Bảo Hành</a>
+                <a href="/#flow-section" class="hover:text-luxGold transition-colors">Quy Trình</a>
+                <a href="/admin" class="text-luxGold hover:text-luxGold-hover transition-colors font-extrabold">Quản Trị</a>
+            </div>
+
+            <!-- Điều khiển bổ sung -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2.5 bg-luxCard border border-white/5 rounded-xl hover:border-luxGold/40 transition-all">
+                    <i id="theme-icon" class="bi bi-moon-stars text-base text-luxGold"></i>
+                </button>
+
+                <a href="/cart" class="relative hover:text-luxGold p-2.5 bg-luxCard border border-white/5 rounded-xl transition-all">
+                    <i class="bi bi-cart3 text-lg"></i>
+                </a>
+
+                <a href="/" class="bg-white text-black px-6 py-2.5 rounded-xl text-xs font-bold hover:bg-luxGold hover:text-black transition-colors uppercase tracking-wider">
+                    Quay Lại Trang Chủ
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Store Section -->
+    <section class="max-w-6xl mx-auto px-6 mt-8">
+        <div class="mb-12">
+            <span class="text-xs font-bold tracking-widest text-luxGold uppercase">Catalog Trực Tuyến</span>
+            <h1 class="text-3xl md:text-5xl font-bold text-luxText mt-2 mb-4" style="font-family: 'Playfair Display', serif;">Bộ Sưu Tập Phần Cứng</h1>
+            <p class="text-luxMuted">Rà soát và tinh chọn những linh kiện, cấu hình tối tân nhất.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+            <!-- Filters Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-28">
+                    <form action="/store" method="GET" class="space-y-6 bg-neutral-900/30 light-theme:bg-white/40 p-6 rounded-2xl border border-white/5 backdrop-blur-md">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Tìm kiếm phần cứng</label>
+                            <input type="text" name="search" class="w-full bg-black/40 light-theme:bg-neutral-100/50 border border-white/10 rounded-lg px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none transition-colors" value="<%= query.search || '' %>" placeholder="Tên máy, CPU, GPU...">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Danh mục</label>
+                            <select name="category" class="w-full bg-black/40 light-theme:bg-neutral-100/50 border border-white/10 rounded-lg px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none">
+                                <option value="">Tất cả danh mục</option>
+                                <% categories.forEach(cat => { %>
+                                    <option value="<%= cat.id %>" <%= query.category == cat.id ? 'selected' : '' %>><%= cat.name %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2.5">Nhà sản xuất</label>
+                            <select name="brand" class="w-full bg-black/40 light-theme:bg-neutral-100/50 border border-white/10 rounded-lg px-4 py-3 text-xs text-luxText focus:border-luxGold outline-none">
+                                <option value="">Tất cả thương hiệu</option>
+                                <% brands.forEach(b => { %>
+                                    <option value="<%= b.brand %>" <%= query.brand == b.brand ? 'selected' : '' %>><%= b.brand %></option>
+                                <% }) %>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-luxMuted mb-2">Giá từ (VNĐ)</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <input type="number" name="min_price" class="w-full bg-black/40 light-theme:bg-neutral-100/50 border border-white/10 rounded-lg px-3 py-2.5 text-xs text-luxText" value="<%= query.min_price || '' %>" placeholder="Từ">
+                                <input type="number" name="max_price" class="w-full bg-black/40 light-theme:bg-neutral-100/50 border border-white/10 rounded-lg px-3 py-2.5 text-xs text-luxText" value="<%= query.max_price || '' %>" placeholder="Đến">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-luxGold text-black font-black py-3.5 rounded-xl text-xs uppercase tracking-wider transition-colors shadow-lg">
+                            Áp Dụng Lọc
+                        </button>
+                        <a href="/store" class="block text-center text-xs text-luxMuted hover:text-luxText transition-colors font-bold uppercase tracking-wider">Làm mới bộ lọc</a>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="lg:col-span-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <% products.forEach(p => { %>
+                    <div class="lux-card rounded-2xl overflow-hidden flex flex-col group">
+                        <div class="h-44 bg-neutral-900/50 light-theme:bg-neutral-100/50 flex items-center justify-center p-8 relative overflow-hidden">
+                            <% 
+                            const categoryIcons = {
+                                'Laptop': 'bi-laptop text-blue-500/10',
+                                'PC Desktop': 'bi-pc-display text-purple-500/10',
+                                'Monitor': 'bi-display text-emerald-500/10',
+                                'Component': 'bi-cpu text-pink-500/10'
+                            };
+                            const defaultIcon = categoryIcons[p.category_name] || 'bi-device-ssd text-gray-500/10';
+                            %>
+                            <i class="bi <%= defaultIcon %> text-5xl text-white/5 transition-all duration-500 group-hover:scale-110"></i>
+                            <div class="absolute top-4 right-4">
+                                <% if (p.stock > 0) { %>
+                                    <span class="bg-emerald-500/10 text-emerald-500 light-theme:text-emerald-600 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-emerald-500/20">Còn hàng (<%= p.stock %>)</span>
+                                <% } else { %>
+                                    <span class="bg-red-500/10 text-red-500 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border border-red-500/20">Tạm Hết</span>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="text-[9px] font-bold text-luxGold uppercase tracking-widest mb-1.5"><%= p.brand %></div>
+                            <h3 class="text-base font-bold text-luxText mb-2 leading-tight hover:text-luxGold transition-colors" style="font-family: 'Playfair Display', serif;">
+                                <a href="/product/<%= p.id %>"><%= p.title %></a>
+                            </h3>
+                            <div class="text-[10px] text-luxMuted mb-4"><%= p.category_name %></div>
+
+                            <div class="mt-auto">
+                                <div class="text-xl font-bold text-luxGold mb-4"><%= p.price.toLocaleString() %> <span class="text-xs font-normal text-luxMuted">VNĐ</span></div>
+
+                                <% if (p.cpu && p.cpu !== 'N/A') { %>
+                                <div class="grid grid-cols-2 gap-4 text-[9px] text-luxMuted mb-6 bg-black/40 light-theme:bg-neutral-100/50 p-3 rounded-lg border border-white/5">
+                                    <div class="flex items-center gap-1.5 truncate"><i class="bi bi-cpu text-luxGold"></i> <%= p.cpu %></div>
+                                    <div class="flex items-center gap-1.5 truncate"><i class="bi bi-memory text-luxGold"></i> <%= p.ram %></div>
+                                </div>
+                                <% } %>
+
+                                <div class="flex gap-2">
+                                    <a href="/product/<%= p.id %>" class="flex-1 text-center bg-transparent hover:bg-neutral-900/30 text-luxText text-xs font-bold py-3 rounded-xl border border-white/10 hover:border-luxGold/30 transition-colors">
+                                        Chi Tiết
+                                    </a>
+                                    <% if (p.stock > 0) { %>
+                                        <button onclick="addToCart(<%= p.id %>)" class="flex-1 bg-luxGold hover:bg-white text-black text-xs font-bold py-3 rounded-xl transition-colors">
+                                            Thêm Giỏ
+                                        </button>
+                                    <% } else { %>
+                                        <button disabled class="flex-1 bg-neutral-900 text-neutral-600 text-xs font-bold py-3 rounded-xl cursor-not-allowed border border-white/5">
+                                            Hết Hàng
+                                        </button>
+                                    <% } %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+                    <% if (products.length === 0) { %>
+                        <div class="col-span-full py-20 text-center bg-neutral-900/10 rounded-2xl border border-white/5">
+                            <i class="bi bi-search text-4xl text-gray-800 mb-4 block"></i>
+                            <h3 class="text-lg text-luxMuted">Không tìm thấy linh kiện nào thích hợp.</h3>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script>
+        // Theme Engine
+        function toggleTheme() {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            updateThemeIcon(isLight);
+        }
+
+        function updateThemeIcon(isLight) {
+            const icon = document.getElementById('theme-icon');
+            if (icon) {
+                if (isLight) {
+                    icon.className = 'bi bi-sun text-base text-yellow-600';
+                } else {
+                    icon.className = 'bi bi-moon-stars text-base text-luxGold';
+                }
+            }
+        }
+        updateThemeIcon(document.documentElement.classList.contains('light-theme'));
+
+        async function addToCart(productId) {
+            try {
+                const response = await fetch('/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('Đã thêm sản phẩm vào giỏ hàng!');
+                } else {
+                    alert('Lỗi: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Lỗi hệ thống khi thêm sản phẩm vào giỏ hàng.');
+            }
+        }
+    </script>
+</body>
+</html>
